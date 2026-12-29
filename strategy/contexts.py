@@ -2,7 +2,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder
 
-from models import spn
+from models.predictors import spn
 
 SIZES = (10, 20, 35, 50, 70, 80)
 

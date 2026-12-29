@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.covariance import LedoitWolf
 
-from features import encode, original
+from data.features import encode, original
 
 
 def precision(reference):

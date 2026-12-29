@@ -1,8 +1,6 @@
 import io
-import os
 import tarfile
 import zipfile
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -10,31 +8,14 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.preprocessing import OrdinalEncoder, StandardScaler
 
-from models import HOME, context_ids
+from settings import DATA, HOME
 
-DATA = Path(os.environ.get("SPN_DATA", HOME.parents[1] / "chapter5/Chapter5_BRSC_H100/data"))
 
-CONTEXT = {
-    "adult": (25000, .25, .51),
-    "census": (1024, .40, .30),
-    "credit": (8192, 0, .03),
-    "german": (600, 0, .05),
-    "spam": (1024, 0, .24),
-    "diabetes": (2048, .25, .06),
-    "synthetic": (2048, .03, 1.0),
-}
-FIGURE2 = {
-    "adult": (2048, .30, .255),
-    "census": (1536, .30, .30),
-    "diabetes": (2048, .20, .09),
-    "synthetic": (2048, .03, 1.0),
-}
-FIGURE5 = {
-    "adult": (2048, .33, .51),
-    "census": (1536, .30, .30),
-    "diabetes": (2048, .20, .045),
-    "synthetic": (2048, .05, .75),
-}
+def context_ids(y, seed, size):
+    ids = np.arange(len(y))
+    if size >= len(y):
+        return np.random.default_rng(seed).permutation(ids)
+    return train_test_split(ids, train_size=size, stratify=y, random_state=seed + 91)[0]
 
 
 def sample(rows, y, limit, seed):

@@ -7,16 +7,9 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from sklearn.model_selection import train_test_split
 
-HOME = Path(os.environ.get("SPN_HOME", Path(__file__).resolve().parents[1] / "spn")).resolve()
-
-
-def context_ids(y, seed, size):
-    ids = np.arange(len(y))
-    if size >= len(y):
-        return np.random.default_rng(seed).permutation(ids)
-    return train_test_split(ids, train_size=size, stratify=y, random_state=seed + 91)[0]
+from data.datasets import context_ids
+from settings import HOME
 
 
 @lru_cache(maxsize=1)

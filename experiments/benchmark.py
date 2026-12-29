@@ -8,8 +8,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from data import preprocess, sample
-from models import HOME, context_ids, drift_predict, fit, probability, spn
+from data.datasets import context_ids, preprocess, sample
+from models.predictors import drift_predict, fit, probability, spn
+from settings import HOME
 
 DATASETS = ("bank", "blood", "phishing", "heart", "car", "pima", "coil", "tic")
 RATES = {"blood": .95, "heart": .85, "coil": .60, "pima": .60}

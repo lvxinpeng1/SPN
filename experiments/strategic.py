@@ -1,8 +1,8 @@
 import numpy as np
 
-from contexts import SIZES, context_orders
-from models import catboost_predict, drift_predict, paired_model, probability
-from simulation import Simulation
+from models.predictors import catboost_predict, drift_predict, paired_model, probability
+from strategy.contexts import SIZES, context_orders
+from strategy.simulation import Simulation
 
 MODES = ("mah", "euc", "noisy", "hete")
 

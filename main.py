@@ -15,9 +15,9 @@ os.environ.update(
 
 import numpy as np
 
-import benchmark
-import strategic
-from data import CONTEXT, FIGURE2, FIGURE5, strategic_data
+from data.datasets import strategic_data
+from experiments import benchmark, strategic
+from settings import CONTEXT, FIGURE2, FIGURE5
 
 TASKS = {
     "table1": benchmark.DATASETS,

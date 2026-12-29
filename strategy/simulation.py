@@ -1,9 +1,10 @@
 import numpy as np
 
-from behavior import Actions
-from data import CONTEXT, FIGURE2, FIGURE5, support
-from features import Features
-from models import fit, probability, spn
+from data.datasets import support
+from data.features import Features
+from models.predictors import fit, probability, spn
+from settings import CONTEXT, FIGURE2, FIGURE5
+from strategy.actions import Actions
 
 
 def unique_actions(options, cost):

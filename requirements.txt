@@ -1,0 +1,10 @@
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.3
+torch==2.7.1
+tabpfn==6.4.1
+tabpfn-common-utils==0.2.23
+huggingface-hub==0.36.2
+catboost==1.2.8
+xlrd==2.0.1
